@@ -31,7 +31,7 @@ This document provides a thorough analysis of the Mem0 memory system architectur
 **Key Architecture Characteristics:**
 - Hybrid vector + graph memory storage
 - LLM-powered fact extraction and memory management
-- Multi-provider abstraction (20+ vector stores, 17+ LLMs, 14+ embedding models)
+- Multi-provider abstraction (25 vector stores, 17 LLMs, 11 embedding models)
 - Async-first design with sync fallbacks
 
 ---
@@ -100,15 +100,16 @@ This document provides a thorough analysis of the Mem0 memory system architectur
 
 ### Layer 1: Session Identifiers (Scoping)
 
-Mem0 supports **three primary session identifiers** that scope memory:
+Mem0 supports **three primary session identifiers** that scope memory. The fourth level (Conversation) is implicit within message handling:
 
 | Identifier | Purpose | Lifetime | Use Case |
 |------------|---------|----------|----------|
 | `user_id` | User-level personalization | Long-term (weeks/months) | Personal preferences, history |
 | `agent_id` | Agent-level memory | Medium-term | Agent personality, capabilities |
 | `run_id` | Session/run-level context | Short-term (minutes/hours) | Current task state, workflow |
+| *(implicit)* | Conversation turns within a run | Immediate | In-flight message context |
 
-**At least one identifier is required for all operations.**
+**At least one of user_id, agent_id, or run_id is required for all operations.**
 
 ### Layer 2: Memory Types (Cognitive Categories)
 
@@ -639,5 +640,5 @@ The key differentiators are the LLM-powered memory management (automatic ADD/UPD
 
 ---
 
-*Document generated: 2026-01-13*
+*Document generated: January 2025*
 *Repository: Theworldzyours/mem0_TWIYS*
